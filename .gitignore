@@ -1,0 +1,6 @@
+node_modules/
+.env
+# Imported emails and claims. Real household data, never commit it.
+data/
+dist/
+.env.signing

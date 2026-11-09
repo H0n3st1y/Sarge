@@ -1,0 +1,68 @@
+{
+  "name": "sarge",
+  "productName": "Sarge",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Sarge finds money you're owed in your order emails and drafts the claims.",
+  "author": "Anghelo Araujo Lazaro",
+  "type": "module",
+  "main": "main.js",
+  "scripts": {
+    "app": "electron .",
+    "dist": "electron-builder --win nsis",
+    "start": "node --env-file-if-exists=.env server.js",
+    "test": "node --test",
+    "dist:signed": "node --env-file-if-exists=.env.signing scripts/build-signed.mjs",
+    "check-signatures": "node scripts/check-signatures.mjs"
+  },
+  "engines": {
+    "node": ">=22.9"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.6.0"
+  },
+  "devDependencies": {
+    "electron": "45.2.3",
+    "electron-builder": "26.18.0"
+  },
+  "build": {
+    "appId": "org.sarge.app",
+    "productName": "Sarge",
+    "copyright": "Copyright 2026 Anghelo Araujo Lazaro",
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "files": [
+      "main.js",
+      "preload.cjs",
+      "lib/**",
+      "public/**",
+      "package.json"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "build/icon.png",
+      "signExts": [
+        ".dll",
+        "!d3dcompiler_47.dll"
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Sarge",
+      "artifactName": "Sarge-Setup-${version}.exe"
+    }
+  }
+}
