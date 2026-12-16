@@ -23,7 +23,7 @@
 
 * { box-sizing: border-box; }
 html, body { margin: 0; }
-body { background: var(--bg); color: var(--text); font: 14px/1.5 var(--font); -webkit-font-smoothing: antialiased; }
+body { background: var(--bg); color: var(--text); font: 14px/1.5 var(--font); -webkit-font-smoothing: antialiased; -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent; }
 h1, h2, h3, p { margin: 0; }
 h1 { font-size: 32px; line-height: 1.15; font-weight: 700; letter-spacing: -0.8px; }
 h2 { font-size: 19px; line-height: 1.3; font-weight: 600; letter-spacing: -0.3px; }
@@ -38,8 +38,8 @@ svg.i { width: 20px; height: 20px; flex-shrink: 0; fill: none; stroke: currentCo
 .mono { font-family: Consolas, "Cascadia Mono", ui-monospace, monospace; }
 
 /* Frame: ChatGPT-style sidebar + centered content */
-.shell { display: flex; min-height: 100vh; }
-.sidebar { width: 268px; flex-shrink: 0; background: var(--side); border-right: 1px solid var(--line); display: flex; flex-direction: column; height: 100vh; position: sticky; top: 0; padding: 12px 10px; gap: 2px; z-index: 15; }
+.shell { display: flex; min-height: 100vh; min-height: 100dvh; }
+.sidebar { width: 268px; flex-shrink: 0; background: var(--side); border-right: 1px solid var(--line); display: flex; flex-direction: column; height: 100vh; height: 100dvh; position: sticky; top: 0; padding: max(12px, env(safe-area-inset-top)) 10px max(12px, env(safe-area-inset-bottom)) max(10px, env(safe-area-inset-left)); gap: 2px; z-index: 15; }
 .side-head { display: flex; align-items: center; justify-content: space-between; padding: 4px 6px 12px; }
 .brand { display: flex; align-items: center; gap: 9px; font-size: 18px; font-weight: 700; letter-spacing: -0.2px; }
 .logo { width: 28px; height: 28px; flex-shrink: 0; }
@@ -63,8 +63,8 @@ svg.i { width: 20px; height: 20px; flex-shrink: 0; fill: none; stroke: currentCo
 .person { background: var(--green); color: var(--on-green); height: 30px; width: 30px; border-radius: 50%; display: grid; place-items: center; font-size: 13px; font-weight: 700; flex-shrink: 0; }
 .icon-btn { display: inline-grid; place-items: center; width: 36px; height: 36px; border: 0; background: transparent; border-radius: 9px; color: var(--muted); cursor: pointer; }
 .icon-btn:hover { background: var(--hover); color: var(--text); }
-.content { flex: 1; min-width: 0; display: flex; flex-direction: column; min-height: 100vh; }
-.mobile-bar { display: none; align-items: center; gap: 8px; padding: 10px 12px; border-bottom: 1px solid var(--line); position: sticky; top: 0; background: var(--bg); z-index: 5; }
+.content { flex: 1; min-width: 0; display: flex; flex-direction: column; min-height: 100vh; min-height: 100dvh; }
+.mobile-bar { display: none; align-items: center; gap: 8px; padding: max(10px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right)) 10px max(12px, env(safe-area-inset-left)); border-bottom: 1px solid var(--line); position: sticky; top: 0; background: var(--bg); z-index: 5; }
 .side-scrim { display: none; }
 .main { flex: 1; padding: 40px 32px 24px; min-width: 0; }
 .view { max-width: 760px; margin: 0 auto; }
@@ -167,7 +167,7 @@ textarea.input { min-height: 180px; resize: vertical; font-size: 13px; line-heig
 .drop span { font-size: 12px; color: var(--muted); }
 
 /* Composer (bottom of Home, like a chat input) */
-.composer-wrap { position: sticky; bottom: 0; padding: 12px 32px 18px; background: linear-gradient(to top, var(--bg) 70%, transparent); }
+.composer-wrap { position: sticky; bottom: 0; padding: 12px 32px max(18px, env(safe-area-inset-bottom)); background: linear-gradient(to top, var(--bg) 70%, transparent); }
 .composer { max-width: 760px; margin: 0 auto; border: 1px solid var(--line); background: var(--paper); border-radius: 22px; padding: 10px 10px 8px 16px; box-shadow: 0 6px 24px var(--shadow); transition: border-color 0.15s; }
 .composer.over, .composer:focus-within { border-color: var(--green); }
 .composer textarea { width: 100%; border: 0; outline: none; resize: none; background: transparent; font-size: 15px; line-height: 1.5; max-height: 200px; padding: 6px 0; }
@@ -179,7 +179,7 @@ textarea.input { min-height: 180px; resize: vertical; font-size: 13px; line-heig
 .composer-note { max-width: 760px; margin: 8px auto 0; text-align: center; font-size: 12px; color: var(--muted); }
 
 /* Dialog */
-.modal-layer { position: fixed; inset: 0; z-index: 20; background: light-dark(#012b1b59, #00000080); backdrop-filter: blur(4px); display: flex; align-items: flex-start; justify-content: center; padding: 60px 24px 24px; overflow-y: auto; animation: fade 0.15s; }
+.modal-layer { position: fixed; inset: 0; z-index: 20; background: light-dark(#012b1b59, #00000080); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); display: flex; align-items: flex-start; justify-content: center; padding: calc(60px + env(safe-area-inset-top)) 24px calc(24px + env(safe-area-inset-bottom)); overflow-y: auto; animation: fade 0.15s; }
 .dialog { width: 520px; max-width: 100%; background: var(--paper); border: 1px solid var(--line); border-radius: 17px; padding: 26px; box-shadow: 0 16px 60px var(--shadow); animation: rise 0.18s ease-out; }
 .dialog-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 14px; margin-bottom: 14px; }
 .close { border: 0; background: transparent; padding: 2px; min-width: 32px; min-height: 32px; display: grid; place-items: center; color: var(--muted); border-radius: 8px; }
@@ -211,7 +211,7 @@ details.more summary { cursor: pointer; font-size: 13px; font-weight: 600; color
 .welcome .card { gap: 8px; }
 .step { font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
 
-#toast { position: fixed; bottom: 112px; left: 50%; transform: translateX(-50%) translateY(10px); background: var(--text); color: var(--bg); padding: 10px 16px; border-radius: 10px; font-size: 13px; opacity: 0; pointer-events: none; transition: opacity 0.2s, transform 0.2s; z-index: 30; }
+#toast { position: fixed; bottom: calc(112px + env(safe-area-inset-bottom)); left: 50%; transform: translateX(-50%) translateY(10px); background: var(--text); color: var(--bg); padding: 10px 16px; border-radius: 10px; font-size: 13px; opacity: 0; pointer-events: none; transition: opacity 0.2s, transform 0.2s; z-index: 30; }
 #toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
 @keyframes fade { from { opacity: 0; } }
@@ -222,8 +222,8 @@ details.more summary { cursor: pointer; font-size: 13px; font-weight: 600; color
   .shell.side-open .sidebar { transform: none; }
   .shell.side-open .side-scrim { display: block; position: fixed; inset: 0; background: #0000004d; z-index: 14; }
   .mobile-bar { display: flex; }
-  .main { padding: 24px 18px 20px; }
-  .composer-wrap { padding: 10px 14px 14px; }
+  .main { padding: 24px max(18px, env(safe-area-inset-right)) 20px max(18px, env(safe-area-inset-left)); }
+  .composer-wrap { padding: 10px max(14px, env(safe-area-inset-right)) max(14px, env(safe-area-inset-bottom)) max(14px, env(safe-area-inset-left)); }
 }
 @media (min-width: 861px) { .side-close { display: none; } }
 @media (max-width: 640px) {
@@ -244,4 +244,13 @@ details.more summary { cursor: pointer; font-size: 13px; font-weight: 600; color
 }
 @media (prefers-reduced-motion: reduce) {
   .dock, .dock-button, .dock-button svg, .switch, .switch::before, .modal-layer, .dialog { transition: none; animation: none; transform: none !important; }
+}
+
+/* Touch screens (iPhone): 16px text fields so iOS doesn't zoom in on tap, and 44px tap targets (Apple's minimum). */
+@media (pointer: coarse) {
+  .input, textarea.input, select.input, .composer textarea { font-size: 16px; }
+  .icon-btn, .send { width: 44px; height: 44px; }
+  .side-item, .new-btn, .button, .button.small, .account { min-height: 44px; }
+  .close { min-width: 44px; min-height: 44px; }
+  .check input { width: 20px; height: 20px; }
 }

@@ -30,6 +30,22 @@ It signs every .exe and .dll, then checks them all. `npm run check-signatures` r
 
 Don't turn Smart App Control off to get around this. Once it's off, Windows can't turn it back on without a reset, and your customers won't turn it off either.
 
+## Demo on an iPhone
+
+Sarge runs on your Windows computer and your iPhone opens it over Wi-Fi. No App Store, no hosting. Your emails and API key stay on the computer.
+
+1. Connect the computer and the iPhone to the same Wi-Fi. At school or an event, Wi-Fi often blocks devices from seeing each other, so use the iPhone's **Personal Hotspot** instead: turn it on, connect the computer to it, keep it on during the demo.
+2. On the computer, in the `sarge` folder:
+
+```bash
+npm run phone
+```
+
+3. It prints a link like `http://10.0.0.252:8080/?code=294884`. Type it into Safari on the iPhone, code included. The first time, Windows may ask whether Node.js can use the network: allow it on Private networks.
+4. Optional, looks like a real app: in Safari tap **Share → Add to Home Screen**. Sarge opens full screen from its icon.
+
+The code changes every time you restart `npm run phone`, so add it to the Home Screen after your last restart before the demo (or open the new link once). Without the code, other devices on the network can't see your data. Keep the computer awake and the terminal open during the demo.
+
 ## Run it (dev web server)
 
 You need Node 22.9 or newer.

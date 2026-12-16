@@ -16,6 +16,8 @@ function safeGet(k) { try { return localStorage.getItem(k); } catch { return nul
 function safeSet(k, v) { try { localStorage.setItem(k, v); } catch { /* private mode */ } }
 
 const $ = (sel, root = document) => root.querySelector(sel);
+// Phones and tablets: no drag and drop, and Return should start a new line, not send.
+const TOUCH = window.matchMedia?.("(pointer: coarse)").matches ?? false;
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 
 /* ---------------- icons (Lucide style, ISC license) ---------------- */
@@ -243,10 +245,10 @@ function composer() {
       <textarea id="composer-text" rows="1" placeholder="Paste an order, flight or subscription email..." aria-label="Paste an email"></textarea>
       <div class="composer-row">
         <label class="icon-btn" title="Attach .eml or .mbox files">${icon("paperclip")}<input type="file" id="composer-files" multiple accept=".eml,.mbox,.txt,message/rfc822" hidden></label>
-        <span class="composer-hint" id="import-status">Or drop .eml / .mbox files here</span>
+        <span class="composer-hint" id="import-status">${TOUCH ? "Tap the clip to attach .eml files" : "Or drop .eml / .mbox files here"}</span>
         <button class="send" type="submit" id="composer-send" aria-label="Add this email" disabled>${icon("arrowUp")}</button>
       </div>
-    </form><p class="composer-note">Only receipt-like emails are read. Everything stays on this computer.</p></div>`;
+    </form><p class="composer-note">Only receipt-like emails are read. Everything stays on your computer.</p></div>`;
 }
 
 function wireComposer() {
@@ -260,7 +262,7 @@ function wireComposer() {
   };
   text.addEventListener("input", grow);
   text.addEventListener("keydown", (e) => {
-    if (e.key === "Enter" && !e.shiftKey) {
+    if (e.key === "Enter" && !e.shiftKey && !TOUCH) {
       e.preventDefault();
       form.requestSubmit();
     }
@@ -542,7 +544,7 @@ function importDialog() {
   return {
     title: "Add emails",
     body: `<p>Order confirmations, delivery notices, refunds, flight emails and subscription receipts.</p>
-      <label class="drop" id="drop"><strong>Drop .eml or .mbox files here</strong><span>or click to choose files</span><input type="file" id="files" multiple accept=".eml,.mbox,.txt,message/rfc822" hidden></label>
+      <label class="drop" id="drop"><strong>${TOUCH ? "Choose .eml or .mbox files" : "Drop .eml or .mbox files here"}</strong><span>${TOUCH ? "Tap to open Files" : "or click to choose files"}</span><input type="file" id="files" multiple accept=".eml,.mbox,.txt,message/rfc822" hidden></label>
       <div class="block"><textarea class="input" id="pasted" style="min-height:120px" placeholder="Or paste the text of an email. Include the sender's address and the date if you can."></textarea>
       <div class="inline" style="margin-top:8px"><button class="button primary" data-act="import-paste">Add pasted email</button><span class="status" id="import-status"></span></div></div>
       <details class="more"><summary>Getting emails out of Gmail</summary><ul class="steps">

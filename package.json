@@ -13,7 +13,8 @@
     "start": "node --env-file-if-exists=.env server.js",
     "test": "node --test",
     "dist:signed": "node --env-file-if-exists=.env.signing scripts/build-signed.mjs",
-    "check-signatures": "node scripts/check-signatures.mjs"
+    "check-signatures": "node scripts/check-signatures.mjs",
+    "phone": "node --env-file-if-exists=.env server.js --lan"
   },
   "engines": {
     "node": ">=22.9"
