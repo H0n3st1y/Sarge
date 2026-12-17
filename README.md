@@ -1,6 +1,6 @@
 # Sarge
 
-DECA project 2027.
+> **Hackathon project.** This is the original money-back version of Sarge, kept as a hackathon project. The current Sarge (a study accountability app for the DECA pitch) lives at [H0n3st1y/Sarge-App](https://github.com/H0n3st1y/Sarge-App).
 
 Sarge reads your order, flight and subscription emails, finds money you're owed, and writes the claim for you to send.
 
